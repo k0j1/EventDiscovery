@@ -1,0 +1,10 @@
+{
+  "name": "今日めぐり - 本日開催の全国イベント検索",
+  "description": "本日開催している全国のイベントをジャンル・日付・都道府県・現在地から該当都道府県を指定して一覧検索できる日本全国イベントガイド。",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
