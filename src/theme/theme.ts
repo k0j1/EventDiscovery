@@ -15,7 +15,7 @@ export interface GenrePinPalette {
 
 export class GlobalThemeManager {
   // アプリケーションの公式バージョン（修正ごとに3桁目を更新する）
-  public readonly appVersion = '1.0.10';
+  public readonly appVersion = '1.0.11';
 
   // 基本カラーパレット（60-30-10の配分比率を厳格に維持）
   public readonly palette = {
