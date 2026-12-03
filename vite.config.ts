@@ -4,8 +4,24 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
+/**
+ * GitHub Pages のサブパス公開（例: /repo-name/）およびルート公開（/）の
+ * 双方でアセット解決できるようベースパスを正規化する。
+ */
+function normalizeBasePath(rawBase?: string): string {
+  const trimmed = (rawBase ?? '/').trim();
+  if (!trimmed || trimmed === '/' || trimmed === '//') {
+    return '/';
+  }
+  const withoutEdgeSlashes = trimmed.replace(/^\/+|\/+$/g, '');
+  return withoutEdgeSlashes ? `/${withoutEdgeSlashes}/` : '/';
+}
+
 export default defineConfig(() => {
+  const base = normalizeBasePath(process.env.VITE_BASE_PATH);
+
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),

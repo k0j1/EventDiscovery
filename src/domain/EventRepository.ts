@@ -2,15 +2,20 @@ import { DateHelper } from './DateHelper';
 import { EventItem } from './EventItem';
 import { EventGenre, EventRecord } from './types';
 
+// GitHub Pages 等のサブパス環境でもローカル画像が正しく参照されるよう BASE_URL を結合する
+const assetBaseUrl = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
+const resolveLocalAssetUrl = (relativePath: string): string =>
+  `${assetBaseUrl}${relativePath.replace(/^\/+/, '')}`;
+
 // Phase 1 で生成した高精細エディトリアル写真アセット（外部URLへの依存を完全排除）
 export const EDITORIAL_MEDIA = {
-  hero: '/src/assets/images/hero_event_lantern_1795735674271.jpg',
-  [EventGenre.ART]: '/src/assets/images/genre_art_exhibition_1795735675492.jpg',
-  [EventGenre.MUSIC]: '/src/assets/images/genre_music_concert_1795735675654.jpg',
-  [EventGenre.GOURMET]: '/src/assets/images/genre_gourmet_marche_1795735677646.jpg',
-  [EventGenre.TRADITION]: '/src/assets/images/genre_tradition_festival_1795735678875.jpg',
-  [EventGenre.TECH]: '/src/assets/images/genre_tech_outdoor_1795735679396.jpg',
-  [EventGenre.OUTDOOR]: '/src/assets/images/genre_tech_outdoor_1795735679396.jpg',
+  hero: resolveLocalAssetUrl('src/assets/images/hero_event_lantern_1795735674271.jpg'),
+  [EventGenre.ART]: resolveLocalAssetUrl('src/assets/images/genre_art_exhibition_1795735675492.jpg'),
+  [EventGenre.MUSIC]: resolveLocalAssetUrl('src/assets/images/genre_music_concert_1795735675654.jpg'),
+  [EventGenre.GOURMET]: resolveLocalAssetUrl('src/assets/images/genre_gourmet_marche_1795735677646.jpg'),
+  [EventGenre.TRADITION]: resolveLocalAssetUrl('src/assets/images/genre_tradition_festival_1795735678875.jpg'),
+  [EventGenre.TECH]: resolveLocalAssetUrl('src/assets/images/genre_tech_outdoor_1795735679396.jpg'),
+  [EventGenre.OUTDOOR]: resolveLocalAssetUrl('src/assets/images/genre_tech_outdoor_1795735679396.jpg'),
 } as const;
 
 /**

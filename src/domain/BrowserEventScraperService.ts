@@ -546,6 +546,11 @@ export class BrowserEventScraperService {
       }
 
       if (!relayRes.ok) {
+        if (relayRes.status === 404 && !payload?.error) {
+          throw new Error(
+            '静的公開環境（GitHub Pages等）のため、CORS制限サイトの中継取得は利用できません。'
+          );
+        }
         throw new Error(
           payload?.error ?? `外部ページの取得に失敗しました（HTTP ${relayRes.status}）。`
         );
